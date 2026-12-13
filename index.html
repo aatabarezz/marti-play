@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARTI · İstanbul</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/"}}</script>
+</head>
+<body>
+<main id="flight" aria-label="İstanbul uçuş simülatörü">
+  <header><div class="brand">MARTI <span>İstanbul</span></div><button id="reset" type="button">Yeniden başla</button></header>
+  <section class="route" aria-label="Uçuş rotası">
+    <div id="count">ROTA</div><h1 id="target">Sarayburnu</h1><p id="distance" role="status">Dünya yükleniyor…</p>
+  </section>
+  <div id="reticle" aria-hidden="true">+</div>
+  <aside class="telemetry" aria-label="Uçuş verileri">
+    <div><output id="altitude">—</output><small>İRTİFA · M</small></div>
+    <div><output id="speed">—</output><small>HIZ · KM/SA</small></div>
+    <div><output id="bearing">—</output><small>YÖN · °</small></div>
+  </aside>
+  <footer><span><kbd>←</kbd><kbd>→</kbd> Dön <kbd>↑</kbd><kbd>↓</kbd> İrtifa <kbd>W</kbd><kbd>S</kbd> Hız</span><span id="source"></span></footer>
+  <div class="touch" aria-label="Dokunmatik uçuş kontrolleri">
+    <button data-key="ArrowLeft" aria-label="Sola dön">←</button><button data-key="ArrowRight" aria-label="Sağa dön">→</button>
+    <button data-key="ArrowUp" aria-label="Yüksel">↑</button><button data-key="ArrowDown" aria-label="Alçal">↓</button>
+    <button data-key="KeyW" aria-label="Hızlan">+</button><button data-key="KeyS" aria-label="Yavaşla">−</button>
+  </div>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body></html>

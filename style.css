@@ -31,3 +31,7 @@ footer>span:first-child{display:none}.telemetry{right:14px;bottom:110px}.telemet
 .touch{display:flex;gap:5px;position:absolute;bottom:52px;left:14px;right:14px;justify-content:center}
 .touch button{min-width:42px;min-height:42px}
 }
+
+.flight-options{display:flex;align-items:center;gap:8px}
+#game-version{background:#142b33eb;border:1px solid #f4dbac73;color:inherit;border-radius:5px;padding:8px;font:inherit}
+#game-version:focus-visible{outline:2px solid #ffcd79;outline-offset:3px}

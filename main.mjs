@@ -56,7 +56,7 @@ async function start() {
   const marker=new T.Mesh(new T.TorusGeometry(41,2,7,28),new T.MeshBasicMaterial({color:0xffd087}));
   scene.add(marker);
   const keys=new Set(), valid=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyW','KeyS']);
-  addEventListener('keydown',event=>{if(valid.has(event.code)){event.preventDefault();keys.add(event.code);}});
+  addEventListener('keydown',event=>{if(!(event.target instanceof HTMLSelectElement) && valid.has(event.code)){event.preventDefault();keys.add(event.code);}});
   addEventListener('keyup',event=>keys.delete(event.code));
   addEventListener('blur',()=>keys.clear());
   for(const button of document.querySelectorAll('[data-key]')) {

@@ -9,7 +9,7 @@
 </head>
 <body>
 <main id="flight" aria-label="İstanbul uçuş simülatörü">
-  <header><div class="brand">MARTI <span>İstanbul</span></div><button id="reset" type="button">Yeniden başla</button></header>
+  <header><div class="brand">MARTI <span>İstanbul</span></div><div class="flight-options"><select id="game-version" aria-label="Oyun sürümü"><option value="https://aatabarezz.github.io/marti-play/" selected>V1</option><option value="https://aatabarezz.github.io/marti-play-v2/">V2</option></select><button id="reset" type="button">Yeniden başla</button></div></header>
   <section class="route" aria-label="Uçuş rotası">
     <div id="count">ROTA</div><h1 id="target">Sarayburnu</h1><p id="distance" role="status">Dünya yükleniyor…</p>
   </section>
@@ -27,5 +27,13 @@
   </div>
   <p id="error" role="alert" hidden></p>
 </main>
+<script>
+  const gameVersion=document.getElementById('game-version');
+  const currentVersion=gameVersion.value;
+  window.addEventListener('pageshow',()=>{ gameVersion.value=currentVersion; });
+  gameVersion.addEventListener('change',()=>{
+    if(gameVersion.value!==currentVersion) window.location.assign(gameVersion.value);
+  });
+</script>
 <script type="module" src="./main.mjs"></script>
 </body></html>
